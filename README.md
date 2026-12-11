@@ -20,6 +20,7 @@ I’m a contributor to these projects:
 | [FreezingMoon/AncientBeast](https://github.com/FreezingMoon/AncientBeast) | 1,893 | A turn-based strategy game built around creature combat. | [Random creature selection](https://github.com/FreezingMoon/AncientBeast/pull/3213) · [Turn-queue animations](https://github.com/FreezingMoon/AncientBeast/pull/3216) |
 | [sourcey/startup-credits](https://github.com/sourcey/startup-credits) | 262 | An open directory of startup credits, discounts, and programs linked to [original vendor sources](https://sourcey.com/startup-credits). | [CrocoClick startup program](https://github.com/sourcey/startup-credits/pull/1420) · [Coefficient startup discount](https://github.com/sourcey/startup-credits/pull/1426) · [erly WORKR startup discount](https://github.com/sourcey/startup-credits/pull/1430) · [All merged PRs](https://github.com/sourcey/startup-credits/pulls?q=is%3Apr%20is%3Amerged%20author%3Awoahwhattheheck) |
 | [hlorus/CAD_Sketcher](https://github.com/hlorus/CAD_Sketcher) | 3,476 | Constraint-based geometry sketching for Blender. | [Analytic IFC4 profile export](https://github.com/hlorus/CAD_Sketcher/pull/809) |
-| **Total** | **192,799** | **12 projects** | |
+| [rvm/rvm](https://github.com/rvm/rvm) | 5,185 | Ruby version manager for installing and switching between Ruby environments. | [Co-authored nounset-safe loading and directory changes](https://github.com/rvm/rvm/pull/5691) |
+| **Total** | **197,984** | **13 projects** | |
 
-*GitHub stars as of November 16, 2026.*
+*GitHub stars as of November 16, 2026; RVM stars as of December 11, 2026.*
