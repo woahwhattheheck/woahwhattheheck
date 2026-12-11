@@ -21,6 +21,8 @@ I’m a contributor to these projects:
 | [sourcey/startup-credits](https://github.com/sourcey/startup-credits) | 262 | An open directory of startup credits, discounts, and programs linked to [original vendor sources](https://sourcey.com/startup-credits). | [CrocoClick startup program](https://github.com/sourcey/startup-credits/pull/1420) · [Coefficient startup discount](https://github.com/sourcey/startup-credits/pull/1426) · [erly WORKR startup discount](https://github.com/sourcey/startup-credits/pull/1430) · [All merged PRs](https://github.com/sourcey/startup-credits/pulls?q=is%3Apr%20is%3Amerged%20author%3Awoahwhattheheck) |
 | [hlorus/CAD_Sketcher](https://github.com/hlorus/CAD_Sketcher) | 3,476 | Constraint-based geometry sketching for Blender. | [Analytic IFC4 profile export](https://github.com/hlorus/CAD_Sketcher/pull/809) |
 | [rvm/rvm](https://github.com/rvm/rvm) | 5,185 | Ruby version manager for installing and switching between Ruby environments. | [Co-authored nounset-safe loading and directory changes](https://github.com/rvm/rvm/pull/5691) |
-| **Total** | **197,984** | **13 projects** | |
+| [tinovyatkin/pass-js](https://github.com/tinovyatkin/pass-js) | 742 | Generates Apple Wallet passes; published as [@walletpass/pass-js](https://www.npmjs.com/package/@walletpass/pass-js). | [Poster-style generic passes, footer fields and Code 39](https://github.com/tinovyatkin/pass-js/pull/700), included in [GitHub release v7.3.0](https://github.com/tinovyatkin/pass-js/releases/tag/v7.3.0) |
+| [prest/docs](https://github.com/prest/docs) | 0 | Official documentation for [pREST](https://github.com/prest/prest), a Go API layer for PostgreSQL. | [Corrected the mock-adapter permissions example](https://github.com/prest/docs/pull/10) |
+| **Total** | **198,726** | **15 projects** | |
 
-*GitHub stars as of November 16, 2026; RVM stars as of December 11, 2026.*
+*GitHub stars as of November 16, 2026; RVM, pass-js and the pREST docs repository as of December 11, 2026.*
