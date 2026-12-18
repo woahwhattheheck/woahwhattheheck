@@ -8,6 +8,7 @@ I’m a contributor to these projects:
 
 | Repository | Stars | About | My contributions |
 |---|---:|---|---|
+| [nasa/fprime](https://github.com/nasa/fprime) | 11,948 | Flight software and embedded systems framework developed at NASA's Jet Propulsion Laboratory. | [Clarified when queued parameter updates become visible](https://github.com/nasa/fprime/pull/6661) |
 | [ant-design/ant-design](https://github.com/ant-design/ant-design) | 100,573 | React UI components and a design system for web applications. | [Select accessibility regression tests](https://github.com/ant-design/ant-design/pull/59503) |
 | [pydata/sparse](https://github.com/pydata/sparse) | 669 | Sparse arrays for scientific Python, developed in collaboration with [researchers at MIT CSAIL](https://github.com/pydata/sparse/discussions/618). | [Faster sparse reductions and coordinate evaluation](https://github.com/pydata/sparse/pull/1031) |
 | [ScrollPrize/villa](https://github.com/ScrollPrize/villa) | 396 | Software for reading ancient scrolls, developed by the Vesuvius Challenge’s team of [research scientists, engineers, and papyrologists](https://scrollprize.org/). | [Windows network paths](https://github.com/ScrollPrize/villa/pull/1849) · [TIFF label validation](https://github.com/ScrollPrize/villa/pull/1987) |
@@ -23,7 +24,6 @@ I’m a contributor to these projects:
 | [rvm/rvm](https://github.com/rvm/rvm) | 5,184 | Ruby version manager for installing and switching between Ruby environments. | [Co-authored nounset-safe loading and directory changes](https://github.com/rvm/rvm/pull/5691) · [Preserve root PATH entries during cleanup](https://github.com/rvm/rvm/pull/5698) |
 | [tinovyatkin/pass-js](https://github.com/tinovyatkin/pass-js) | 742 | Generates Apple Wallet passes; published as [@walletpass/pass-js](https://www.npmjs.com/package/@walletpass/pass-js). | [Poster-style generic passes, footer fields and Code 39](https://github.com/tinovyatkin/pass-js/pull/700), included in [GitHub release v7.3.0](https://github.com/tinovyatkin/pass-js/releases/tag/v7.3.0) |
 | [prest/docs](https://github.com/prest/docs) | 0 | Official documentation for [pREST](https://github.com/prest/prest), a Go API layer for PostgreSQL. | [Corrected the mock-adapter permissions example](https://github.com/prest/docs/pull/10) |
-| [nasa/fprime](https://github.com/nasa/fprime) | 11,948 | Flight software and embedded systems framework developed at NASA's Jet Propulsion Laboratory. | [Clarified when queued parameter updates become visible](https://github.com/nasa/fprime/pull/6661) |
 | **Total** | **212,234** | **16 projects** | |
 
 *GitHub star counts checked December 13, 2026; totals count each listed repository once.*
