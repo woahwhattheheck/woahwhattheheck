@@ -31,3 +31,7 @@ I’m a contributor to these projects:
 | **Total** | **225,424** | **20 projects** | |
 
 *GitHub star counts checked December 18, 2026 (statsmodels and pywatershed: December 19; GMT and Unidata/netcdf: December 21). Totals count each listed repository once.*
+
+## Independent recognition
+
+SEMAPRAX cited six of my Rattle compiler proposals in [review 19](https://github.com/wavect/semaprax/blob/main/docs/RATTLE-NINETEENTH-REVIEW.md#lessons-from-rattle) (#259, #219, #226, #105) and [review 20](https://github.com/wavect/semaprax/blob/main/docs/RATTLE-TWENTIETH-REVIEW.md#upstream-evidence-and-design-decisions) (#259, #249, #220). For example, its linker reuses a checked project entry instead of linking it twice, a change the team traces to [my proposal to reuse work during module loading](https://github.com/anthropics/rattle/pull/259).
