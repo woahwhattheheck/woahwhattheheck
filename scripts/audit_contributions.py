@@ -60,6 +60,7 @@ class GitHubClient:
     def __init__(self, search_delay: float = 2.5) -> None:
         self.search_delay = search_delay
         self._last_search = 0.0
+        self.incomplete: list[str] = []
         self._repo_cache: dict[str, dict[str, Any] | None] = {}
         self._commit_pulls_cache: dict[str, list[dict[str, Any]]] = {}
 
@@ -99,33 +100,59 @@ class GitHubClient:
                 items: list[Any] = []
                 for p in pages:
                     items.extend(p.get("items", []))
-                return {"items": items, "total_count": pages[0].get("total_count", len(items))}
+                return {"items": items, "total_count": pages[0].get("total_count", len(items)),
+                        "incomplete_results": any(p.get("incomplete_results", False) for p in pages)}
             return pages[0] if len(pages) == 1 else pages
         return json.loads(raw)
 
-    def search_issues(self, query: str, paginate: bool = True) -> list[dict[str, Any]]:
-        elapsed = time.monotonic() - self._last_search
-        if elapsed < self.search_delay:
-            time.sleep(self.search_delay - elapsed)
-        self._last_search = time.monotonic()
+    def _search(self, query: str, paginate: bool) -> dict[str, Any]:
         for attempt in range(3):
+            elapsed = time.monotonic() - self._last_search
+            if elapsed < self.search_delay:
+                time.sleep(self.search_delay - elapsed)
+            self._last_search = time.monotonic()
             try:
                 data = self.api_json(
                     "search/issues",
                     params=["-X", "GET", "-f", f"q={query}", "-f", "per_page=100"],
                     paginate=paginate,
                 )
-                return data.get("items", []) if isinstance(data, dict) else []
+                if not isinstance(data, dict) or data.get("incomplete_results"):
+                    raise RuntimeError("GitHub returned incomplete search results")
+                return data
             except RuntimeError as exc:
-                if "secondary rate limit" in str(exc).lower() and attempt < 2:
-                    wait = 20 * (attempt + 1)
-                    print(f"[warn] Search rate limit hit; sleeping {wait}s...", file=sys.stderr)
-                    time.sleep(wait)
-                    self._last_search = time.monotonic()
+                if attempt < 2:
+                    time.sleep(20 * (attempt + 1))
                     continue
-                print(f"[warn] Search query skipped ({query}): {exc}", file=sys.stderr)
+                self.incomplete.append(f"Search incomplete: {query}")
+                print(f"[warn] Search incomplete: {exc}", file=sys.stderr)
+                return {}
+        return {}
+
+    def search_issues(self, query: str, paginate: bool = True) -> list[dict[str, Any]]:
+        # GitHub Search caps a query at 1,000 results even with pagination.
+        # Split the date range before paginating; never silently treat a cap as complete.
+        def walk(q: str, lo: dt.date, hi: dt.date) -> list[dict[str, Any]]:
+            first = self._search(q, False)
+            if not first:
                 return []
-        return []
+            total = int(first.get("total_count", 0))
+            if total > 1000:
+                if lo == hi:
+                    self.incomplete.append(f"Search exceeds 1000 on {lo}: {query}")
+                    return []
+                mid = lo + (hi - lo) // 2
+                right = mid + dt.timedelta(days=1)
+                return (walk(f"{query} created:{lo}..{mid}", lo, mid)
+                        + walk(f"{query} created:{right}..{hi}", right, hi))
+            data = self._search(q, True) if paginate and total > 100 else first
+            items = data.get("items", [])
+            seen = {it.get("id", it.get("html_url")): it for it in items}
+            if len(seen) != total or int(data.get("total_count", total)) != total:
+                self.incomplete.append(f"Search pagination/count mismatch: {q}")
+            return list(seen.values())
+
+        return walk(query, dt.date(2007, 1, 1), dt.datetime.now(dt.timezone.utc).date())
 
     def repo_info(self, full_name: str) -> dict[str, Any] | None:
         key = full_name.lower()
@@ -133,6 +160,7 @@ class GitHubClient:
             try:
                 self._repo_cache[key] = self.api_json(f"repos/{full_name}")
             except RuntimeError:
+                self.incomplete.append(f"Repository lookup failed: {full_name}")
                 self._repo_cache[key] = None
         return self._repo_cache[key]
 
@@ -143,6 +171,7 @@ class GitHubClient:
                 res = self.api_json(f"repos/{repo}/commits/{sha}/pulls")
                 self._commit_pulls_cache[cache_key] = res if isinstance(res, list) else []
             except RuntimeError:
+                self.incomplete.append(f"Commit association lookup failed: {cache_key}")
                 self._commit_pulls_cache[cache_key] = []
         return self._commit_pulls_cache[cache_key]
 
@@ -216,7 +245,7 @@ def add_discovery(
             title=title,
             author=author,
             merged_at=merged_at[:10] if merged_at else "",
-            url=url or f"https://github.com/{repo}/pull/{number}",
+            url=f"https://github.com/{repo}/pull/{number}",
             channels={channel},
             source_note=note,
         )
@@ -267,6 +296,11 @@ def sync_readme_stars(readme_path: Path, live_stars: dict[str, int]) -> bool:
     return False
 
 
+def safe_text(value: str) -> str:
+    # Public tracking issue: prevent automatic mentions or injected Markdown/HTML.
+    return re.sub(r"([\\`*_{}\[\]()<>#!|])", r"\\\1", value.replace("@", "＠").replace("\n", " ").replace("\r", " "))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Audit upstream GitHub contributions vs profile README.")
     parser.add_argument("--readme", type=Path, default=Path("README.md"))
@@ -274,7 +308,7 @@ def main() -> int:
     parser.add_argument("--report-out", type=Path, default=None)
     parser.add_argument("--json-out", type=Path, default=None)
     parser.add_argument("--skip-timeline", action="store_true", help="Skip Channel 3 timeline crawl")
-    parser.add_argument("--max-timeline-prs", type=int, default=400)
+    parser.add_argument("--max-timeline-prs", type=int, default=0, help="Optional maximum; 0 means no cap")
     parser.add_argument("--sync-stars", action="store_true", help="Rewrite star counts in README.md")
     parser.add_argument("--fail-on-missing", action="store_true", help="Exit 2 if missing shelf items found")
     args = parser.parse_args()
@@ -342,25 +376,28 @@ def main() -> int:
     if not args.skip_timeline:
         print("[channel 3] Scanning timeline references on open & closed-unmerged PRs...", file=sys.stderr)
         source_prs: list[tuple[str, int]] = []
-        primary = handles[0]
         for state_q in (
-            f"is:pr is:open author:{primary} -user:{primary}",
-            f"is:pr is:closed is:unmerged author:{primary} -user:{primary}",
+            f"is:pr {state} author:{handle} -user:{handle}"
+            for handle in handles for state in ("is:open", "is:closed is:unmerged")
         ):
             for it in gh.search_issues(state_q):
                 repo = (it.get("repository_url") or "").replace("https://api.github.com/repos/", "")
                 if repo and not is_ignored_repo(repo, ignore_patterns, own_handles):
                     source_prs.append((repo, int(it["number"])))
 
-        source_prs = sorted(set(source_prs))[: args.max_timeline_prs]
+        source_prs = sorted(set(source_prs))
+        if args.max_timeline_prs and len(source_prs) > args.max_timeline_prs:
+            gh.incomplete.append("Timeline scan capped by --max-timeline-prs")
+            source_prs = source_prs[:args.max_timeline_prs]
         print(f"[channel 3] Checking timelines for {len(source_prs)} non-ignored upstream PRs...", file=sys.stderr)
 
         def fetch_timeline_refs(item: tuple[str, int]) -> list[dict[str, Any]]:
             repo, num = item
             out: list[dict[str, Any]] = []
             try:
-                events = gh.api_json(f"repos/{repo}/issues/{num}/timeline", paginate=True)
+                events = gh.api_json(f"repos/{repo}/issues/{num}/timeline?per_page=100", paginate=True)
             except RuntimeError:
+                gh.incomplete.append(f"Timeline lookup failed: {repo}#{num}")
                 return out
             if not isinstance(events, list):
                 return out
@@ -452,30 +489,31 @@ def main() -> int:
             if r.lower() not in all_prs_query_repos
         }
     )
-    primary = handles[0]
     for repo in direct_check_repos:
-        try:
-            commits = gh.api_json(f"repos/{repo}/commits?author={primary}&per_page=30")
-        except RuntimeError:
-            continue
-        if not isinstance(commits, list):
-            continue
-        for c in commits:
-            sha = c.get("sha")
-            if not sha:
+        for handle in handles:
+            try:
+                commits = gh.api_json(f"repos/{repo}/commits?author={handle}&per_page=100", paginate=True)
+            except RuntimeError:
+                gh.incomplete.append(f"Commit scan failed: {repo} ({handle})")
                 continue
-            for pr in gh.commit_pulls(repo, sha):
-                if pr.get("merged_at"):
-                    add_discovery(
-                        discovered,
-                        repo=repo,
-                        number=int(pr["number"]),
-                        title=pr.get("title", ""),
-                        author=(pr.get("user") or {}).get("login", ""),
-                        merged_at=pr["merged_at"],
-                        url=pr.get("html_url", ""),
-                        channel="direct-repo-commit",
-                    )
+            if not isinstance(commits, list):
+                continue
+            for c in commits:
+                sha = c.get("sha")
+                if not sha:
+                    continue
+                for pr in gh.commit_pulls(repo, sha):
+                    if pr.get("merged_at"):
+                        add_discovery(
+                            discovered,
+                            repo=repo,
+                            number=int(pr["number"]),
+                            title=pr.get("title", ""),
+                            author=(pr.get("user") or {}).get("login", ""),
+                            merged_at=pr["merged_at"],
+                            url=pr.get("html_url", ""),
+                            channel="direct-repo-commit",
+                        )
 
     # ── Refresh live star counts for all listed repos + discovered repos ──
     all_repos = sorted(set(readme["listed_repos"].keys()) | {d.repo for d in discovered.values()})
@@ -491,6 +529,11 @@ def main() -> int:
 
     for key, item in sorted(discovered.items()):
         if key in readme["linked_prs"] or key in ignored_prs:
+            continue
+        info = gh.repo_info(item.repo)
+        # The profile and its issue tracker are public. Never include private
+        # repositories or unverified visibility in the report.
+        if not info or info.get("private", True) or info.get("visibility") not in (None, "public"):
             continue
         repo_l = item.repo.lower()
         stars = live_stars.get(item.repo, 0)
@@ -526,9 +569,9 @@ def main() -> int:
         f"# Shelf Observability Report ({now_str})",
         "",
         f"- **Listed repositories:** {len(readme['listed_repos'])} (README sum: **{readme_sum:,}**, live sum: **{live_listed_sum:,}**)",
-        f"- **Total merged upstream PRs discovered across 4 channels:** {len(discovered)}",
-        f"- **Missing qualifying repositories (`>={min_stars:,}` stars or institutional):** {len(missing_new_repos)}",
-        f"- **Missing PRs on already-listed repositories:** {sum(len(v) for v in missing_prs_existing_repos.values())}",
+        f"- **Potential upstream contributions found across 4 channels:** {len(discovered)}",
+        f"- **Potential missing qualifying repositories (`>={min_stars:,}` stars or institutional):** {len(missing_new_repos)}",
+        f"- **Potential missing PRs on already-listed repositories:** {sum(len(v) for v in missing_prs_existing_repos.values())}",
         "",
     ]
 
@@ -539,31 +582,34 @@ def main() -> int:
         )
 
     if missing_new_repos:
-        md.append("## Missing qualifying repositories")
+        md.append("## Potential missing qualifying repositories (review attribution)")
         md.append("")
         for repo, items in sorted(missing_new_repos.items(), key=lambda kv: -live_stars.get(kv[0], 0)):
             stars = live_stars.get(repo, 0)
             md.append(f"### [{repo}](https://github.com/{repo}) ({stars:,} stars)")
             for pr in sorted(items, key=lambda x: x.number):
                 ch = ", ".join(sorted(pr.channels))
-                note = f" — {pr.source_note}" if pr.source_note else ""
-                md.append(f"- [#{pr.number}]({pr.url}) {pr.title} *(by `{pr.author}`, merged {pr.merged_at}, via `{ch}`{note})*")
+                note = f" — {safe_text(pr.source_note)}" if pr.source_note else ""
+                md.append(f"- [#{pr.number}]({pr.url}) {safe_text(pr.title)} *(by `{safe_text(pr.author)}`, merged {pr.merged_at}, via `{ch}`{note})*")
             md.append("")
 
     if missing_prs_existing_repos:
-        md.append("## Missing PRs on already-listed repositories")
+        md.append("## Potential missing PRs on already-listed repositories (review attribution)")
         md.append("")
         for repo, items in sorted(missing_prs_existing_repos.items(), key=lambda kv: -live_stars.get(kv[0], 0)):
             stars = live_stars.get(repo, 0)
             md.append(f"### [{repo}](https://github.com/{repo}) ({stars:,} stars)")
             for pr in sorted(items, key=lambda x: x.number):
                 ch = ", ".join(sorted(pr.channels))
-                note = f" — {pr.source_note}" if pr.source_note else ""
-                md.append(f"- [#{pr.number}]({pr.url}) {pr.title} *(by `{pr.author}`, merged {pr.merged_at}, via `{ch}`{note})*")
+                note = f" — {safe_text(pr.source_note)}" if pr.source_note else ""
+                md.append(f"- [#{pr.number}]({pr.url}) {safe_text(pr.title)} *(by `{safe_text(pr.author)}`, merged {pr.merged_at}, via `{ch}`{note})*")
             md.append("")
 
-    if not missing_new_repos and not missing_prs_existing_repos and not header_mismatch:
-        md.append("No missing qualifying repositories or PRs detected. Everything on the shelf is up to date.")
+    if gh.incomplete or args.skip_timeline:
+        md.append("**Audit incomplete:** some channels or pages could not be checked. Do not infer that the shelf is current.")
+        md.append("")
+    if not missing_new_repos and not missing_prs_existing_repos and not header_mismatch and not gh.incomplete and not args.skip_timeline:
+        md.append("No unlisted findings in the completed discovery scan.")
         md.append("")
 
     if star_drift:
@@ -588,6 +634,8 @@ def main() -> int:
         "readme_stars_sum": readme_sum,
         "live_stars_sum": live_listed_sum,
         "header_mismatch": header_mismatch,
+        "complete": not gh.incomplete and not args.skip_timeline,
+        "incomplete_count": len(gh.incomplete) + int(args.skip_timeline),
         "has_missing": bool(missing_new_repos or missing_prs_existing_repos or header_mismatch),
         "missing_new_repos": {
             r: [
@@ -629,6 +677,8 @@ def main() -> int:
     if args.json_out:
         args.json_out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
+    if not payload["complete"]:
+        return 3
     if args.fail_on_missing and payload["has_missing"]:
         return 2
     return 0
@@ -636,3 +686,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
