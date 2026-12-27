@@ -4,11 +4,12 @@
 
 ## Software contributions
 
-**255,649 combined GitHub stars** across **28 projects** I’ve contributed to.
+**332,607 combined GitHub stars** across **29 projects** I’ve contributed to.
 
 | Repository | Stars | About | My contributions |
 |---|---:|---|---|
 | [nasa/fprime](https://github.com/nasa/fprime) | 11,974 | [**NASA’s Jet Propulsion Laboratory (JPL)**](https://fprime.jpl.nasa.gov/) developed this framework for flight software and embedded systems. | [Corrected the documented timing of queued flight-software parameter updates](https://github.com/nasa/fprime/pull/6661) |
+| [python/cpython](https://github.com/python/cpython) | 76,958 | The reference implementation of the Python programming language, with the [**Python Software Foundation (PSF)**](https://www.python.org/psf/mission/) supporting its core distribution and development. | [Fixed specialized `super()` lookups to preserve unbound behavior](https://github.com/python/cpython/pull/164248) |
 | [statsmodels/statsmodels](https://github.com/statsmodels/statsmodels) | 11,839 | Python statistics and econometrics package first released during [**Google Summer of Code 2009**](https://www.statsmodels.org/stable/about.html). | Credited upstream work from [my original PR #10740](https://github.com/statsmodels/statsmodels/pull/10740): [Analytic KDE probabilities, categorical KDE support and level-invariant categorical bandwidths](https://github.com/statsmodels/statsmodels/pull/11867) · [ConditionalLogit regression test](https://github.com/statsmodels/statsmodels/pull/12258) · [Batched single-event ConditionalLogit groups by size](https://github.com/statsmodels/statsmodels/pull/12288) · [PHReg risk-set sums](https://github.com/statsmodels/statsmodels/pull/12259) · [Scaled SVD for VECM](https://github.com/statsmodels/statsmodels/pull/12261) · [Negative-binomial likelihood and derivatives near zero dispersion](https://github.com/statsmodels/statsmodels/pull/12256) · [Type I ANOVA for rank-deficient OLS models](https://github.com/statsmodels/statsmodels/pull/12257) |
 | [bokeh/bokeh](https://github.com/bokeh/bokeh) | 20,513 | [**NumFOCUS**](https://numfocus.org/project/bokeh) fiscally sponsors this Python library for interactive data visualization in web browsers. | [Clarified SVG export for plots and layouts](https://github.com/bokeh/bokeh/pull/16051) |
 | [ant-design/ant-design](https://github.com/ant-design/ant-design) | 100,776 | [**Ant Group**](https://ant.design/docs/spec/introduce/?locale=en) and the Ant Design community develop this design system and React component library. | [Select accessibility regression tests](https://github.com/ant-design/ant-design/pull/59503) |
@@ -37,5 +38,5 @@
 | [tinovyatkin/pass-js](https://github.com/tinovyatkin/pass-js) | 742 | Generates Apple Wallet passes; published as [@walletpass/pass-js](https://www.npmjs.com/package/@walletpass/pass-js). | [Poster-style generic passes, footer fields and Code 39](https://github.com/tinovyatkin/pass-js/pull/700), included in [GitHub release v7.3.0](https://github.com/tinovyatkin/pass-js/releases/tag/v7.3.0) |
 | [prest/docs](https://github.com/prest/docs) | 0 | Official documentation for [pREST](https://github.com/prest/prest), a Go API layer for PostgreSQL. | [Corrected the mock-adapter permissions example](https://github.com/prest/docs/pull/10) |
 
-*GitHub star counts checked December 26, 2026 UTC. Totals count each listed repository once.*
+*GitHub star counts checked December 26, 2026 UTC (CPython checked December 27, 2026 UTC). Totals count each listed repository once.*
 
