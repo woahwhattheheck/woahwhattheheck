@@ -1,7 +1,7 @@
 ## Official recognition
 
 - [**#1 — Anthropic VLIW Kernel Challenge (With Indices, 886 cycles)** · Public leaderboard (`@Tokenjunkielabs`, 1 submission)](https://vliw-challenge.fly.dev/) — stricter *With Indices* category (full index output required) on [Anthropic’s original performance take-home](https://github.com/anthropics/original_performance_takehome), 601 cycles below the 1,487-cycle recruiting threshold.
-- [**2026 CCF OriginQ Cup — Quantum Computing (Open-Source Innovation Track winner, 1 of 10)** · Official winners list (Origin Quantum)](https://qcloud.originqc.com.cn/learning/en/contest/list/60/contest:winners) — [Competition submission: QSVR training-kernel symmetry optimization (reduces simulator calls from n² to n(n+1)/2)](https://github.com/OriginQ/pyqpanda-algorithm/pull/54).
+- [**2026 CCF OriginQ Cup — Quantum Computing (Open-Source Innovation Track winner)** · Official winners list (Origin Quantum)](https://qcloud.originqc.com.cn/learning/en/contest/list/60/contest:winners) — [Competition submission: QSVR training-kernel symmetry optimization (reduces simulator calls from n² to n(n+1)/2)](https://github.com/OriginQ/pyqpanda-algorithm/pull/54).
 
 ## Software contributions
 
