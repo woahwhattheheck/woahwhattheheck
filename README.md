@@ -40,5 +40,5 @@
 | [tinovyatkin/pass-js](https://github.com/tinovyatkin/pass-js) | 742 | Generates Apple Wallet passes; published as [@walletpass/pass-js](https://www.npmjs.com/package/@walletpass/pass-js). | [Poster-style generic passes, footer fields and Code 39](https://github.com/tinovyatkin/pass-js/pull/700), included in [GitHub release v7.3.0](https://github.com/tinovyatkin/pass-js/releases/tag/v7.3.0) |
 | [prest/docs](https://github.com/prest/docs) | 0 | Official documentation for [pREST](https://github.com/prest/prest), a Go API layer for PostgreSQL. | [Corrected the mock-adapter permissions example](https://github.com/prest/docs/pull/10) |
 
-*GitHub star counts checked December 26, 2026 UTC (CPython checked December 27, 2026 UTC). Totals count each listed repository once.*
+*GitHub star counts checked December 26, 2026 UTC (CPython checked December 27 and DuckDB checked December 28, 2026 UTC). Totals count each listed repository once.*
 
