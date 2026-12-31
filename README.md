@@ -5,7 +5,7 @@
 
 ## Software contributions
 
-**516,203 combined GitHub stars** across **33 projects** I’ve contributed to.
+**526,115 combined GitHub stars** across **34 projects** I’ve contributed to.
 
 | Repository | Stars | About | My contributions |
 |---|---:|---|---|
@@ -22,6 +22,7 @@
 | [BasedHardware/omi](https://github.com/BasedHardware/omi) | 14,250 | AI wearables and companion applications for memory and assistance. | [External haptic triggers](https://github.com/BasedHardware/omi/pull/13698) · [Locale-aware OCR](https://github.com/BasedHardware/omi/pull/12888) · [Android navigation layout](https://github.com/BasedHardware/omi/pull/12858) · [Credited catches: offline recording account isolation #15049](https://github.com/BasedHardware/omi/pull/15049) |
 | [MorpheApp/MicroG-RE](https://github.com/MorpheApp/MicroG-RE) | 7,557 | Open-source GmsCore implementation for Morphe-patched Android apps; this Cast work also unblocked [MorpheApp/morphe-patches#3899](https://github.com/MorpheApp/morphe-patches/pull/3899). | [Credited upstream port: Google CastV2 sessions and receiver targeting #323](https://github.com/MorpheApp/MicroG-RE/pull/323) (ported from [my upstream microg/GmsCore#3845](https://github.com/microg/GmsCore/pull/3845) and companion fixes) |
 | [bokeh/bokeh](https://github.com/bokeh/bokeh) | 20,513 | [**NumFOCUS**](https://numfocus.org/project/bokeh) fiscally sponsors this Python library for interactive data visualization in web browsers. | [Clarified SVG export for plots and layouts](https://github.com/bokeh/bokeh/pull/16051) |
+| [webdriverio/webdriverio](https://github.com/webdriverio/webdriverio) | 9,912 | Browser and mobile automation testing framework for Node.js. | [Fixed multi-remote tests ending prematurely when one browser instance closes its last window](https://github.com/webdriverio/webdriverio/pull/15973) (merged; resolves [#15043](https://github.com/webdriverio/webdriverio/issues/15043)) |
 | [marktext/marktext](https://github.com/marktext/marktext) | 65,320 | A Markdown editor for Linux, macOS, and Windows. | [Custom CSS reset fix](https://github.com/marktext/marktext/pull/5633) |
 | [Unidata/netcdf-java](https://github.com/Unidata/netcdf-java) | 201 | [**NSF Unidata**](https://www.unidata.ucar.edu/about/tour), a **UCAR** program, maintains this Java library for reading netCDF, GRIB and other scientific data formats. | [Corrected forecast reference times for GRIB fields that share a run](https://github.com/Unidata/netcdf-java/pull/1643) |
 | [hlorus/CAD_Sketcher](https://github.com/hlorus/CAD_Sketcher) | 3,503 | Constraint-based geometry sketching for Blender. | [Analytic IFC4 profile export](https://github.com/hlorus/CAD_Sketcher/pull/809) |
@@ -43,5 +44,5 @@
 | [sourcey/startup-credits](https://github.com/sourcey/startup-credits) | 279 | An open directory of startup credits, discounts, and programs linked to [original vendor sources](https://sourcey.com/startup-credits). | [CrocoClick startup program](https://github.com/sourcey/startup-credits/pull/1420) · [Coefficient startup discount](https://github.com/sourcey/startup-credits/pull/1426) · [erly WORKR startup discount](https://github.com/sourcey/startup-credits/pull/1430) · [All merged PRs](https://github.com/sourcey/startup-credits/pulls?q=is%3Apr%20is%3Amerged%20author%3Awoahwhattheheck) |
 | [prest/docs](https://github.com/prest/docs) | 0 | Official documentation for [pREST](https://github.com/prest/prest), a Go API layer for PostgreSQL. | [Corrected the mock-adapter permissions example](https://github.com/prest/docs/pull/10) |
 
-*GitHub star counts checked in December 2026 (UTC). Most were checked on December 26, CPython on December 27, DuckDB on December 28, and Go, pangeo-pyinterp and fitsio on December 31. Totals count each listed repository once.*
+*GitHub star counts checked in December 2026 (UTC). Most were checked on December 26, CPython on December 27, DuckDB on December 28, and Go, pangeo-pyinterp, fitsio and WebdriverIO on December 31. Totals count each listed repository once.*
 
